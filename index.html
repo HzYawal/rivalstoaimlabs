@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>감도 변환기</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --surface-color: #1e1e1e;
+            --primary-text-color: #e0e0e0;
+            --secondary-text-color: #888888;
+            --border-color: #333333;
+            --input-bg-color: #2a2a2a;
+            --warning-bg-color: rgba(255, 165, 0, 0.08);
+            --warning-border-color: #FFA500;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--primary-text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: var(--surface-color);
+            padding: 30px 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 800px;
+            border: 1px solid var(--border-color);
+        }
+        h1 {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+        .instructions {
+            background-color: var(--warning-bg-color);
+            border-left: 4px solid var(--warning-border-color);
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 6px;
+        }
+        .instructions h2 {
+            margin-top: 0;
+            color: var(--warning-border-color);
+            font-size: 1.1em;
+        }
+        .instructions p {
+            margin: 10px 0 0;
+            line-height: 1.6;
+        }
+        .instructions ol {
+            padding-left: 20px;
+            margin: 15px 0 0;
+        }
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        .column h2 {
+            margin-top: 0;
+            font-size: 1.1em;
+            color: var(--secondary-text-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            font-weight: 500;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background-color: var(--input-bg-color);
+            color: var(--primary-text-color);
+            font-size: 1em;
+            box-sizing: border-box;
+            transition: border-color 0.2s;
+        }
+        input:focus {
+            outline: none;
+            border-color: var(--primary-text-color);
+        }
+        input.output-field {
+            background-color: #1a1a1a;
+            font-weight: bold;
+            text-align: center;
+            color: #4CAF50;
+            border: 1px solid transparent;
+        }
+        .credit {
+            text-align: right;
+            margin-top: 30px;
+            font-size: 0.75em;
+            color: var(--secondary-text-color);
+        }
+        @media (max-width: 768px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>로블록스 라이벌 ➔ 에임랩 감도 변환기</h1>
+
+    <div class="instructions">
+        <h2>⚠️ 중요: 사용 전 필수 설정</h2>
+        <p>에임랩 감도를 입력하기 전에, <strong>반드시 아래 설정을 먼저 완료해야 합니다.</strong><br>
+        나중에 게임 프로필을 바꾸면 직접 입력한 감도가 <strong>초기화</strong>될 수 있습니다.</p>
+        <ol>
+            <li>에임랩 설정 > 컨트롤 > 마우스 탭으로 이동합니다.</li>
+            <li><strong>게임 프로필</strong>을 <strong>'로블록스 게임즈'</strong>로 선택합니다.</li>
+            <li><strong>게임 발매</strong>는 기본값인 <strong>'Aimblox'</strong>로 둡니다.</li>
+            <li>이제 아래에서 계산된 감도를 에임랩에 입력하세요.</li>
+        </ol>
+    </div>
+
+    <div class="main-grid">
+        <div class="column">
+            <h2>로블록스 & 라이벌 설정</h2>
+            <div class="input-group">
+                <label for="robloxBaseSens">로블록스 기본 감도</label>
+                <input type="number" id="robloxBaseSens" value="1" step="0.01">
+            </div>
+            <div class="input-group">
+                <label for="rivalsHipfire">라이벌 인게임 민감도</label>
+                <input type="number" id="rivalsHipfire" value="1" step="0.01">
+            </div>
+            <div class="input-group">
+                <label for="rivalsAdsMultiplier">라이벌 ADS 감도 승수기</label>
+                <input type="number" id="rivalsAdsMultiplier" value="0.5" step="0.01">
+            </div>
+        </div>
+        <div class="column">
+            <h2>에임랩 설정 결과</h2>
+            <div class="input-group">
+                <label for="aimlabHipfire">감도</label>
+                <input type="text" id="aimlabHipfire" readonly class="output-field">
+            </div>
+            <div class="input-group">
+                <label for="aimlabAds">조준 사격 감도</label>
+                <input type="text" id="aimlabAds" readonly class="output-field">
+            </div>
+        </div>
+    </div>
+    <div class="credit">made by 흑도라디</div>
+</div>
+
+<script>
+    const robloxBaseSensInput = document.getElementById('robloxBaseSens');
+    const rivalsHipfireInput = document.getElementById('rivalsHipfire');
+    const rivalsAdsMultiplierInput = document.getElementById('rivalsAdsMultiplier');
+    
+    const aimlabHipfireOutput = document.getElementById('aimlabHipfire');
+    const aimlabAdsOutput = document.getElementById('aimlabAds');
+
+    function calculateAndDisplay() {
+        const robloxBase = parseFloat(robloxBaseSensInput.value) || 0;
+        const rivalsHipfire = parseFloat(rivalsHipfireInput.value) || 0;
+        const rivalsAdsMultiplier = parseFloat(rivalsAdsMultiplierInput.value) || 0;
+
+        const finalHipfire = robloxBase * rivalsHipfire;
+        const finalAds = rivalsAdsMultiplier;
+
+        aimlabHipfireOutput.value = finalHipfire.toFixed(4);
+        aimlabAdsOutput.value = finalAds.toFixed(4);
+    }
+
+    [robloxBaseSensInput, rivalsHipfireInput, rivalsAdsMultiplierInput].forEach(input => {
+        input.addEventListener('input', calculateAndDisplay);
+    });
+
+    window.onload = calculateAndDisplay;
+</script>
+
+</body>
+</html>
